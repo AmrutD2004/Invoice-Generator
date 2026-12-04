@@ -22,45 +22,49 @@ const AiInsights = () => {
     });
 
     const fetchInvoices = async (id) => {
-        const response = await axios.get(`https://invoicgenerator.pythonanywhere.com/api/all-invoices/${id}`)
+        const response = await axios.get(`http://127.0.0.1:8000/api/all-invoices/${id}`)
         const data = response.data
         setInvoiceData(data)
 
     }
 
     const getAiInsights = async () => {
-        setLoading(true)
-        try {
-            const response = await client.chat.completions.create({
-                model: "z-ai/glm-4.5-air:free",
-                messages: [
-                    {
-                        role: "system",
-                        content: "Extract the meaning full information form the the given invoices data and generate meaningfull insinghts only 3 sentences. Return ONLY valid JSON. No text outside JSON."
+    setLoading(true)
+    try {
+        const response = await client.chat.completions.create({
+            model: "nvidia/nemotron-3-ultra-550b-a55b:free",
+            messages: [
+                {
+                    role: "system",
+                    content: `Analyze the given invoice data and generate meaningful insights in exactly 3 sentences.
+Return ONLY valid JSON in this exact format, with no text outside the JSON:
+{"insights": ["sentence 1", "sentence 2", "sentence 3"]}`
+                },
+                { role: "user", content: JSON.stringify(invoiceData) }
+            ]
+        });
 
-                    },
-                    { role: "user", content: JSON.stringify(invoiceData) }
+        let raw = response.choices[0].message.content.trim();
+        raw = raw.replace(/```json/g, "").replace(/```/g, "").trim();
 
-                ]
-            });
-            let raw = response.choices[0].message.content.trim();
+        const parsed = JSON.parse(raw);
+        let insights = parsed.insights;
 
-            // REMOVE ```json and ```
-            raw = raw.replace(/```json/g, "").replace(/```/g, "").trim();
-
-            const parsed = JSON.parse(raw);
-
-            setAiInsights(parsed.insights)
-
-
-        } catch (error) {
-            toast.error("Something went wrong")
-            console.log(error)
-            setLoading(false)
-        } finally {
-            setLoading(false)
+        if (typeof insights === "string") {
+            insights = insights
+                .split(/(?<=[.!?])\s+(?=[A-Z])/)
+                .map(s => s.trim())
+                .filter(Boolean);
         }
+
+        setAiInsights(Array.isArray(insights) ? insights : []);
+    } catch (error) {
+        toast.error("Something went wrong")
+        console.log(error)
+    } finally {
+        setLoading(false)
     }
+}
     useEffect(() => {
         if (userID) {
             fetchInvoices(userID)
