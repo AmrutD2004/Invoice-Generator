@@ -25,7 +25,7 @@ const CreateInvoice = () => {
   const [invoice, setInvoice] = useState({
     user: userID,
     invoiceNumber: "",
-    invoiceDate: "",
+    invoiceDate: new Date().toISOString().split('T')[0],
     dueDate: "",
 
     businessName: "",
@@ -132,7 +132,7 @@ const CreateInvoice = () => {
 
     if (response.ok) {
       toast.success('Invoice created successfully')
-      setInvoice('')
+      navigate(`/invoices/${data.id}`) // Navigate to print page
     } else {
       toast.error('Something went wrong')
       console.log(data)
@@ -203,7 +203,7 @@ const CreateInvoice = () => {
             </div>
             <div className="flex flex-col leading-0 gap-3">
               <label className="text-sm text-neutral-700 tracking-tight px-4 pt-5 font-medium">Invoice Date</label>
-              <input onChange={handleChange} type="date" name='invoiceDate' className="mx-5 px-4 py-2 mb-4 border border-neutral-300 rounded-lg text-sm text-neutral-700" placeholder="Invoice Number" />
+              <input value={invoice.invoiceDate} onChange={handleChange} type="date" name='invoiceDate' className="mx-5 px-4 py-2 mb-4 border border-neutral-300 rounded-lg text-sm text-neutral-700" placeholder="Invoice Number" />
             </div>
             <div className="flex flex-col leading-0 gap-3">
               <label className="text-sm text-neutral-700 tracking-tight px-4 pt-5 font-medium">Due Date</label>
