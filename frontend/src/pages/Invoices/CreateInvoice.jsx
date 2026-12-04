@@ -159,12 +159,23 @@ const CreateInvoice = () => {
       clientEmail : data.clientEmail || '',
       clientAddress : data.clientAddress || '',
       clientPhone : data.clientPhone || '',
-      name : data.itemName || '',
-      quantity : data.itemQuantity || '',
-      unitPrice : data.itemPerPrice || '',
-      taxPercent : data.itemtaxPercent || '',
-
     }))
+
+    if (Array.isArray(data.items)) {
+        setAdditems(prev => [...prev, ...data.items.map(item => ({
+            name: item.itemName || '',
+            quantity: item.itemQuantity || '',
+            unitPrice: item.itemPerPrice || '',
+            taxPercent: item.itemtaxPercent || ''
+        }))])
+    } else {
+        setAdditems(prev => [...prev, {
+            name: data.itemName || '',
+            quantity: data.itemQuantity || '',
+            unitPrice: data.itemPerPrice || '',
+            taxPercent: data.itemtaxPercent || ''
+        }])
+    }
   }
 
   
