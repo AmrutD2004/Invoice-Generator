@@ -50,7 +50,7 @@ const Dashboard = () => {
   }, [])
 
   const totalPaid = invoice.filter(inv => inv.status.toLowerCase() === 'paid').reduce((sum, inv) => sum + Number(inv.total), 0)
-  const totalUnpaid = invoice.filter(inv => inv.status.toLowerCase() === 'unpaid').reduce((sum, inv) => Number(sum + inv.total), 0);
+  const totalUnpaid = invoice.filter(inv => inv.status.toLowerCase() === 'unpaid').reduce((sum, inv) => sum + Number(inv.total), 0);
 
 
   const navigate = useNavigate()
