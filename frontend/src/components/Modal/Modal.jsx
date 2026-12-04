@@ -31,7 +31,7 @@ const Modal = ({ close, onExtract }) => {
                 messages: [
                     {
                         role: "system",
-                        content: "Extract the following details from this email: clientName, clientEmail, clientAddress, clientPhone, itemName, itemQuantity, itemPerPrice, itemtaxPercent. Return ONLY valid JSON. No text outside JSON."
+                        content: "Extract ALL details from this email. Return JSON with this exact structure: {\"clientName\": \"...\", \"clientEmail\": \"...\", \"clientAddress\": \"...\", \"clientPhone\": \"...\", \"items\": [{\"itemName\": \"...\", \"itemQuantity\": \"...\", \"itemPerPrice\": \"...\", \"itemtaxPercent\": \"...\"}, {\"itemName\": \"...\", \"itemQuantity\": \"...\", \"itemPerPrice\": \"...\", \"itemtaxPercent\": \"...\"}]}. Return ONLY valid JSON. No text outside JSON."
 
                     },
                     { role: "user", content: emailText.email }
